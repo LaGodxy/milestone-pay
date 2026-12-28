@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone Pay</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #eef2ee; color: #173427; font: 16px/1.5 system-ui, sans-serif }
+  main { width: min(720px, calc(100% - 32px)); margin: 42px auto }
+  section { background: white; border: 1px solid #cfdbd3; border-radius: 16px; padding: 24px; margin: 18px 0 }
+  h1 { font-size: clamp(2rem, 7vw, 3rem); margin: 0 }
+  h2 { margin-top: 0 }
+  label { display: block; margin: 12px 0 }
+  input { display: block; width: 100%; margin-top: 5px; padding: 10px; font: inherit; border: 1px solid #85998c; border-radius: 6px }
+  button { padding: 9px 14px; background: #185236; border: 0; border-radius: 6px; color: white; font: inherit; cursor: pointer }
+  button:disabled { opacity: .5; cursor: default }
+  output, dd { overflow-wrap: anywhere }
+  a { color: #185236 }
+</style>
+<main>
+  <p>Stellar testnet</p>
+  <h1>Milestone Pay</h1>
+  <p>Fund a freelance milestone and share proof of payment.</p>
+  <p><output id="message" aria-live="polite"></output></p>
+  <section>
+    <h2>Fund a milestone</h2>
+    <form id="fund">
+      <label>Freelancer’s Stellar address<input name="freelancer" required></label>
+      <label>Amount in XLM<input name="amount" inputmode="decimal" required></label>
+      <button>Fund with Freighter</button>
+    </form>
+  </section>
+  <section>
+    <h2>Verify a milestone</h2>
+    <form id="lookup">
+      <label>Milestone ID<input name="id" required pattern="[a-fA-F0-9]{64}"></label>
+      <button>Look up</button>
+    </form>
+    <div id="receipt" hidden>
+      <dl id="details"></dl>
+      <p><a id="share">Receipt link</a> <a id="transaction" hidden>View supplied transaction hash</a></p>
+      <button id="release" hidden>Release payment</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="/main.js"></script>
+</html>
